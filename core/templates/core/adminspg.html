@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  color: #fff;
+  padding: 15px 20px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+.admin-main {
+  padding: 20px;
+}
+
+.admin-actions {
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 10px 16px;
+  background: #3498db;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+
+.events-section h2 {
+  margin-bottom: 10px;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.events-table th, .events-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.events-table tr:hover {
+  background: #f0f8ff;
+  cursor: pointer;
+}
+</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Dashboard | Serve With Us</title>
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="logo-container">
+    <img src="{% static 'images/logo.png' %}" alt="Serve With Us Logo" class="logo" width="60">
+    <h1>Serve With Us — Admin</h1>
+  </div>
+  <a href="{% url 'index' %}" class="logout-btn">Logout</a>
+</header>
+
+<main class="admin-main">
+  <!-- Buttons -->
+  <div class="admin-actions">
+    <a href="orglist.html" class="btn">View All Organizers</a>
+    <a href="vollist.html" class="btn">View All Volunteers</a>
+  </div>
+
+  <!-- Events List -->
+  <section class="events-section">
+    <h2>Events Overview</h2>
+    <table class="events-table">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Hosted By</th>
+          <th>Registered Volunteers</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in events %}
+        <tr onclick="window.location.href='vol_list.html'">
+          <td>{{ event.event_name }}</td>
+          <td>{{ event.organizer.organization }}</td>
+          <td>{{ event.registered_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3">No events available.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+
+</body>
+</html>

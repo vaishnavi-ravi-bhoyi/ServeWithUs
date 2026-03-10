@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup | Serve With Us</title>
+
+  <!-- External CSS & JS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}"></script>
+</head>
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+
+<body>
+  <!-- Header -->
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us Logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  </header>
+
+  <!-- Login / Signup Options -->
+  <main>
+    <section class="login-options">
+      <div class="cards">
+        <!-- Volunteer Card -->
+        <div class="card">
+          <h3>Volunteer</h3>
+          <p>Join as a volunteer to help organize and contribute to community development activities.</p>
+          <img src="{% static 'images/volunteer_reg.png' %}" alt="Volunteer Registration">
+          <a href="{% url 'vol_reg' %}" class="btn">Signup as Volunteer</a>
+        </div>
+
+        <!-- Organizer Card -->
+        <div class="card">
+          <h3>Organizer</h3>
+          <p>Sign up as an event organizer and get amazing volunteers to help make your events successful.</p>
+          <img src="{% static 'images/org_reg.png' %}" alt="Organizer Registration">
+          <a href="{% url 'org_reg' %}" class="btn">Signup as Organizer</a>
+        </div>
+      </div>
+
+
+    </section>
+  </main>
+
+ 
+</body>
+</html>

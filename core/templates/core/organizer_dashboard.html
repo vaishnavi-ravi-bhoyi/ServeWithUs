@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Dashboard | Serve With Us</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+
+<body>
+
+<!-- Header -->
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us Logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  
+    <!-- Logout Link -->
+    <nav class="profile-nav">
+      <a href="{% url 'index' %}" class="nav-link">Logout</a>
+    </nav>
+  </header>
+
+<!-- Hero / Organizer Summary -->
+<section class="hero hero-short">
+  <div class="hero-content">
+    <h1>WELCOME {{ organizer.organization }}!</h1>
+    <h2>You have created {{ organizer.event_count }} events so far.</h2>
+    <p><strong>Email:</strong> {{ organizer.email }} | <strong>Phone:</strong> {{ organizer.phone_number }}</p>
+  </div>
+</section>
+
+<!-- Events Section -->
+<section class="section events-section">
+  <div class="container">
+    <h2 class="section-title">Your Events</h2>
+
+    <div class="events-grid">
+      {% for event in events %}
+        <div class="event-card">
+          <h4>{{ event.event_name }}</h4>
+          <p><strong>Date:</strong> {{ event.event_date }}</p>
+          <p><strong>Place:</strong> {{ event.place }}</p>
+          <p><strong>Volunteers Needed:</strong> {{ event.volunteer_count }}</p>
+          <p>{{ event.descr }}</p>
+        </div>
+      {% empty %}
+        <p>No events created yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Floating Create Button -->
+<a href="{% url 'create_event' organizer.organizer_id %}" 
+   style="background:#110ae5;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;">
+   ＋ Create
+</a>
+</body>
+</html>

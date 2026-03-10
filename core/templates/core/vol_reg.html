@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Signup</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}"></script>
+</head>
+
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+
+<body>
+  <!-- Header -->
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  </header>
+
+  <!-- Signup Form -->
+  <section class="form-container">
+    <h2>Volunteer Signup</h2>
+
+    <form action="{% url 'vol_reg' %}" method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input id="name" type="text" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone_number">Phone Number:</label>
+        <input id="phone_number" type="text" name="phone_number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input id="dob" type="date" name="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Select your gender:</label>
+        <select id="gender" name="gender" required>
+          <option value="">--Select--</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="occupation">Select your occupation:</label>
+        <input id="occupation" type="text" name="occupation" required>
+      </div>
+
+      <div class="form-group">
+        <label for="district">Select your district:</label>
+        <input id="district" type="text" name="district" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input id="password" type="password" name="password" required>
+      </div>
+
+      <p><em>Volunteer ID will be generated automatically after signup.</em></p>
+
+      <button type="submit" class="btn-submit">Register</button>
+    </form>
+  </section>
+</body>
+</html>

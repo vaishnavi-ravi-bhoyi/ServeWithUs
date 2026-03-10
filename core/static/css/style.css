@@ -1,0 +1,668 @@
+/* ===============================
+   RESET & BASE STYLES
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: url("../images/try1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  animation: fadeIn 1.5s ease-in;
+}
+
+/* ===============================
+   HEADER (COMMON)
+================================ */
+header,
+.logo-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(30, 136, 229, 0.12);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo,
+.logo-all .logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 45px;
+  border-radius: 8px;
+}
+
+.logo h1,
+.logo h2 {
+  font-size: 24px;
+  color: #080be1;
+  letter-spacing: 1px;
+}
+
+/* ===============================
+   NAV / LINKS
+================================ */
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #080be1;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: 1px solid #fff;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background-color: #93caea;
+  box-shadow: 0 0 12px rgba(8,11,225,0.3);
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  background-color: #1e88e5;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #1565c0;
+  box-shadow: 0 6px 18px rgba(30,136,229,0.35);
+}
+
+/* ===============================
+   SIGNUP / LOGIN CARDS
+================================ */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 70px auto;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  width: 320px;
+  border-radius: 16px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: all 0.35s ease;
+}
+
+.card:hover {
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.card h3 {
+  color: #080be1;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 15px;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin: 15px 0;
+}
+
+/* ===============================
+   FORMS
+================================ */
+.form-container {
+  max-width: 420px;
+  margin: 70px auto;
+  background: #fff;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+form input,
+form textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+form button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #1e88e5;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #1565c0;
+}
+
+/* ===============================
+   ORGANIZER PROFILE
+================================ */
+.org-profile {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 50px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.org-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.org-details h2 {
+  color: #1e88e5;
+}
+
+.edit-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background-color: #ffcc00;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===============================
+   EVENTS (CLEANED – SINGLE DEFINITION)
+================================ */
+.events {
+  margin: 40px;
+}
+
+.events-list,
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: transform 0.25s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.event-content {
+  padding: 18px;
+}
+
+.event-title {
+  color: #1e88e5;
+  font-size: 18px;
+}
+
+.meta {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===============================
+   PROFILE PAGE
+================================ */
+.profile-section {
+  padding: 50px 20px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+}
+
+.profile-large {
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.info-list div {
+  margin-bottom: 8px;
+}
+
+/* Certificates */
+.cert-grid {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.cert-card {
+  width: 190px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.cert-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.btn-outline {
+  margin-top: 8px;
+  display: inline-block;
+  border: 2px solid #1e88e5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #1e88e5;
+}
+
+.btn-outline:hover {
+  background-color: #1e88e5;
+  color: #fff;
+}
+
+/* ===============================
+   STATUS TAGS
+================================ */
+.status {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.completed {
+  color: green;
+}
+
+.pending {
+  color: #1e88e5;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  background-color: #1e88e5;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* ===============================
+   ANIMATIONS & RESPONSIVE
+================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    gap: 30px;
+  }
+}
+.hero.hero-short {
+  min-height: 35vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+    rgba(30,136,229,0.15),
+    rgba(30,136,229,0.15)
+  );
+}
+
+.hero-content h1 {
+  font-size: 32px;
+  color: #080be1;
+  margin-bottom: 10px;
+}
+
+.hero-content h2 {
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Profile nav (Profile / Logout) */
+.profile-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.profile-nav .nav-link {
+  padding: 8px 16px;
+  border-radius: 25px;
+  border: 2px solid #080be1;
+  color: #080be1;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.profile-nav .nav-link:hover {
+  background-color: #080be1;
+  color: #fff;
+}
+
+/* Section spacing */
+.events-section {
+  margin: 50px auto;
+  padding: 0 30px;
+}
+
+/* Section title */
+.section-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #080be1;
+}
+/* === Available Events Grid (Volunteer Dashboard) === */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards in a row */
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Event card styling */
+.events-grid .event-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect (subtle, classy) */
+.events-grid .event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Event title */
+.events-grid .event-card h4 {
+  color: #1e88e5;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+/* Event details */
+.events-grid .event-card p {
+  font-size: 14px;
+  margin: 6px 0;
+  color: #444;
+}
+
+/* Register button */
+.events-grid .event-card button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1e88e5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.events-grid .event-card button:hover {
+  background-color: #1565c0;
+}
+
+.events-grid .event-card button:disabled {
+  background-color: #9e9e9e;
+  cursor: not-allowed;
+}
+
+/* === Responsive handling === */
+@media (max-width: 1200px) {
+  .events-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* this is for volunteer profile page */
+
+/* ===== Volunteer Profile Section ===== */
+.profile-section {
+  padding: 50px 30px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+/* Volunteer Info Card */
+.info-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 25px 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-left: 6px solid #1e88e5;
+}
+
+.info-box div {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.info-box strong {
+  color: #1e88e5;
+  min-width: 140px;
+  display: inline-block;
+}
+.section-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #1e88e5;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #1e88e5;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+/* Registered Events Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* Event Card */
+.cards-grid .event-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 20px;
+}
+
+.cards-grid .event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+}
+
+/* Event content */
+.event-title {
+  color: #1e88e5;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.meta {
+  font-size: 14px;
+  color: #555;
+}
+/* Event Status */
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status.pending {
+  background: #e3f2fd;
+  color: #1e88e5;
+}
+
+.status.completed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.logo-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-container a.btn {
+  margin-left: 20px;
+}
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-box {
+    max-width: 100%;
+  }
+}
+/* ===== Header Right Alignment ===== */
+.logo-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Container for Dashboard + Logout */
+.header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Common button style */
+.header-actions .btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Dashboard button */
+.dashboard-btn {
+  background-color: #1e88e5;
+  color: #fff;
+}
+
+.dashboard-btn:hover {
+  background-color: #1565c0;
+}
+
+/* Logout button (boxed now) */
+.logout-btn {
+  background-color: #ff5252;
+  color: #fff;
+}
+
+.logout-btn:hover {
+  background-color: #e53935;
+}
+
+.create-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #4CAF50;   /* green background */
+    color: #fff;                 /* white text */
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;       /* remove underline */
+    border-radius: 4px;          /* rounded corners */
+    transition: background-color 0.3s ease;
+}
+
+.create-btn:hover {
+    background-color: #45a049;   /* darker green on hover */
+    cursor: pointer;
+}

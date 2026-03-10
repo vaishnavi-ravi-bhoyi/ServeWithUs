@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Login | Serve With Us</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+<body>
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us Logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="form-container">
+      <h2>Volunteer Login</h2>
+
+      <form method="post" action="{% url 'login_volunteer' %}">
+        {% csrf_token %}
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+
+
+</body>
+</html>

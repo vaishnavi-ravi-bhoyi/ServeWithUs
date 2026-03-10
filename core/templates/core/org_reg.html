@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Signup</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}"></script>
+</head>
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+
+<body>
+  <!-- Header -->
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us logo" width="75">
+      <h1>Serve With Us</h1>
+    </div>
+  </header>
+
+  <!-- Signup Form -->
+  <section class="form-container">
+    <h2>Organizer Signup</h2>
+
+<form action="{% url 'org_reg' %}" method="post">
+  {% csrf_token %}
+      <label for="organization">Organization:</label>
+  <input id="organization" type="text" name="organization" required>
+
+  <label for="email">Email:</label>
+  <input id="email" type="email" name="email" required>
+
+  <label for="phone_number">Phone Number:</label>
+  <input id="phone_number" type="text" name="phone_number" required>
+
+
+  <label for="password">Password:</label>
+  <input id="password" type="password" name="password" required>
+
+     <label>Description:</label>
+  <textarea name="description" required></textarea>
+
+      <button type="submit">Register</button>
+    </form>
+  </section>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Volunteer Dashboard | Serve With Us</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}"></script>
+</head>
+<body>
+
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+  .profile-nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .profile-nav .nav-link {
+      text-decoration: none;
+      color: #000; /* Black text */
+      font-weight: bold;
+      padding: 8px 12px;
+      border: 2px solid #000; /* Black border */
+      border-radius: 4px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .profile-nav .nav-link:hover {
+      background: #000;   /* Black background on hover */
+      color: #fff;        /* White text on hover */
+    }
+</style>
+
+
+
+  <!-- Header / Navbar -->
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us Logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  
+    <!-- Profile + Logout Links -->
+    <nav class="profile-nav">
+      <a href="{% url 'volunteer_profile' volunteer.volunteer_id %}" class="nav-link">Profile</a>
+      <a href="{% url 'index' %}" class="nav-link">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero hero-short">
+    <div class="hero-content">
+      <h1>WELCOME {{ volunteer.name }}!!</h1>
+      <p><h2> You have registered for {{ volunteer.event_count }} events so far.</h2></p>
+    </div>
+  </section>
+
+
+
+  <!-- Events available -->
+ 
+      <h2 class="section-title">Events You Can Join</h2>
+ <section id="events" class="section events-section">
+    <div class="container">
+      <div class="cards-grid">
+        <!-- Event Card 1 -->
+        <article class="event-card">
+  <div class="events-grid">
+    {% for event in events %}
+      <div class="event-card">
+  <h4>{{ event.event_name }}</h4>
+  <p><strong>Date:</strong> {{ event.event_date }}</p>
+  <p><strong>Place:</strong> {{ event.place }}</p>
+  <p><strong>Volunteers Needed:</strong> {{ event.volunteer_count }}</p>
+  <p><strong>Description:</strong> {{ event.descr }}</p>
+
+  {% if event in registered_events %}
+    <button disabled>Already Registered</button>
+  {% else %}
+    <form method="post" action="{% url 'volunteer_dashboard' volunteer.volunteer_id %}">
+      {% csrf_token %}
+      <input type="hidden" name="event_id" value="{{ event.event_id }}">
+      <button type="submit">Register</button>
+    </form>
+  {% endif %}
+</div>
+    {% empty %}
+      <p>No events available.</p>
+    {% endfor %}
+  </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

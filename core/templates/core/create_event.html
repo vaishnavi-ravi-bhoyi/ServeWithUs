@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event | Serve With Us</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/script.js' %}"></script>
+</head>
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+<body>
+  <header class="logo-all">
+    <div class="logo-container">
+      <img src="{% static 'images/logo.png' %}" class="logo" alt="Serve With Us Logo" width="75">
+      <h2>Serve With Us</h2>
+    </div>
+  </header>
+
+  <section class="form-container">
+    <h2>Create New Event</h2>
+    <form method="post" action="{% url 'create_event' organizer.organizer_id %}">
+    {% csrf_token %}
+    <label>Event Name:</label>
+    <input type="text" name="event_name" required><br>
+
+    <label>Event Date:</label>
+    <input type="date" name="event_date" required><br>
+
+    <label>Place:</label>
+    <input type="text" name="place" required><br>
+
+    <label>Duration (days):</label>
+    <input type="number" name="duration_days" required><br>
+
+    <label>Volunteers Needed:</label>
+    <input type="number" name="volunteer_count" required><br>
+
+    <label>Description:</label>
+    <textarea name="descr"></textarea><br>
+
+    <button type="submit">Create Event</button>
+</form>
+  </section>
+</body>
+</html>

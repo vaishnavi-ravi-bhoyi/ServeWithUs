@@ -1,0 +1,57 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Attendance | Serve With Us</title>
+  <link rel="stylesheet" href="{% static '\css\style_index.css' %}">
+  <script src="{% static 'js/script.js' %}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<style>
+  body {
+    background: url("{% static 'images/try1.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+<body>
+
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="{% static 'images/logo.png' %}" alt="Serve With Us logo" >
+      <h1>Serve With Us</h1>
+    </div>
+    <div class="nav-links">
+      <a href="signup/">Sign Up</a>
+      <a href="login_volunteer/">Login volunteer</a>
+      
+      <a href="login_organizer/">Login organizer</a>
+    </div>
+  </header>
+
+  <!-- Intro Section -->
+  <main>
+    <section class="intro-section">
+      <div class="intro-text">
+        <h2>Welcome to Serve With Us</h2>
+        <h3>SERVE WITH US is a web-based platform dedicated to social service. We provide the general public a chance to make a difference in the real world by participating in various volunteering activities hosted by different organisations. Every event is an opportunity to create lasting change and strengthen the spirit of community. We believe that small acts of kindness, when multiplied, can transform society.</h3>
+        <h4>The volunteers are expected to make their own arrangements for transport. No money/aids will be provided.</h4>
+      </div>
+      <div class="intro-images">
+        <img src="{% static 'images/index.png' %}" alt="Intro image">
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <h3>Contact Us</h3>
+      <p>Email: servewithus@email.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Address: 123 Dummy Street, Bangalore, India</p>
+    </section>
+  </main>
+
+</body>
+</html>

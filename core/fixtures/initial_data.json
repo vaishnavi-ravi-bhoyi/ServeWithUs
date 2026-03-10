@@ -1,0 +1,103 @@
+[
+  {
+  "model": "servewithus.volunteer",
+  "pk": 1,
+  "fields": {
+    "name": "Ravi Kumar",
+    "email": "ravi@example.com",
+    "phone_number": "9876543210",
+    "dob": "1990-05-12",
+    "gender": "Male",
+    "occupation": "Engineer",
+    "district": "Bengaluru Urban",
+    "password": "password1",
+    "event_count": 2,
+    "registered_events": [1, 3]  // Tree Plantation + Govt School
+  }
+},
+{
+  "model": "servewithus.volunteer",
+  "pk": 2,
+  "fields": {
+    "name": "Priya Sharma",
+    "email": "priya@example.com",
+    "phone_number": "9123456789",
+    "dob": "1992-08-20",
+    "gender": "Female",
+    "occupation": "Doctor",
+    "district": "Mysuru",
+    "password": "password2",
+    "event_count": 2,
+    "registered_events": [4, 5]  // Food Distribution + Animal Shelter
+  }
+},
+{
+  "model": "servewithus.volunteer",
+  "pk": 3,
+  "fields": {
+    "name": "Arjun Mehta",
+    "email": "arjun@example.com",
+    "phone_number": "9988776655",
+    "dob": "1988-01-15",
+    "gender": "Male",
+    "occupation": "Teacher",
+    "district": "Tumakuru",
+    "password": "password3",
+    "event_count": 2,
+    "registered_events": [3, 6]  // Govt School + Beach Cleanup (Udupi)
+  }
+},
+  {
+  "model": "servewithus.event",
+  "pk": 1,
+  "fields": {
+    "title": "Tree Plantation Drive",
+    "date": "2025-11-25",
+    "location": "Cubbon Park"
+  }
+},
+{
+  "model": "servewithus.event",
+  "pk": 2,
+  "fields": {
+    "title": "Beach Cleanup",
+    "date": "2025-10-01",
+    "location": "Mangalore Beach"
+  }
+},
+{
+  "model": "servewithus.event",
+  "pk": 3,
+  "fields": {
+    "title": "Government School Volunteering",
+    "date": "2025-09-15",
+    "location": "Bangalore"
+  }
+},
+{
+  "model": "servewithus.event",
+  "pk": 4,
+  "fields": {
+    "title": "Food Distribution",
+    "date": "2025-12-01",
+    "location": "Mangalore"
+  }
+},
+{
+  "model": "servewithus.event",
+  "pk": 5,
+  "fields": {
+    "title": "Animal Shelter Volunteering",
+    "date": "2025-08-10",
+    "location": "Mysuru"
+  }
+},
+{
+  "model": "servewithus.event",
+  "pk": 6,
+  "fields": {
+    "title": "Beach Cleanup",
+    "date": "2025-07-20",
+    "location": "Udupi"
+  }
+}
