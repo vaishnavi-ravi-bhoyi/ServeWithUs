@@ -60,6 +60,10 @@ class Migration(migrations.Migration):
             field=models.IntegerField(default=0),
             preserve_default=False,
         ),
+        migrations.RemoveField(
+            model_name="event",
+            name="id",
+        ),
         migrations.AddField(
             model_name="event",
             name="event_id",
@@ -153,10 +157,6 @@ class Migration(migrations.Migration):
                 "db_table": "event_volunteer",
                 "unique_together": {("event", "volunteer")},
             },
-        ),
-        migrations.RemoveField(
-            model_name="event",
-            name="id",
         ),
         migrations.RemoveField(
             model_name="event",
